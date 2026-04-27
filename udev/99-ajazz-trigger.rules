@@ -1,0 +1,13 @@
+# Ajazz AKP153E — auto-start/stop the smart-remote systemd service when the
+# device is plugged in / unplugged. Requires ajazz.service to be installed
+# in /etc/systemd/system/.
+#
+# Install to /etc/udev/rules.d/ then `sudo udevadm control --reload-rules`.
+
+# When the Ajazz is plugged in (any USB port), start the service
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0300", ATTRS{idProduct}=="3010", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ajazz.service"
+
+# When the Ajazz is unplugged, stop the service
+# (We can't use ATTRS{idVendor} on remove — the device is already gone — so
+# we match on the cached PRODUCT env var. Format: vendor/product/bcdDevice.)
+ACTION=="remove", SUBSYSTEM=="usb", ENV{PRODUCT}=="300/3010/2", RUN+="/bin/systemctl stop ajazz.service"

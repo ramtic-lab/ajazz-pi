@@ -1,0 +1,27 @@
+# Ajazz AKP153E TV Remote driver — systemd service.
+#
+# Edit User= and the paths in WorkingDirectory= and ExecStart= to match
+# your setup, then install:
+#   sudo cp ajazz.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#
+# The service is started by the udev rule (see udev/99-ajazz-trigger.rules),
+# NOT at boot. Don't `systemctl enable` this — that would defeat the purpose.
+
+[Unit]
+Description=Ajazz AKP153E TV Remote driver
+
+[Service]
+Type=simple
+# Change this to your username
+User=ramtic
+
+# Unbuffered Python output so logs appear immediately in journalctl
+Environment=PYTHONUNBUFFERED=1
+
+# Edit this if you cloned the repo elsewhere
+WorkingDirectory=/home/ramtic/ajazz-pi
+ExecStart=/usr/bin/python3 -u /home/ramtic/ajazz-pi/smart-remote.py /home/ramtic/ajazz-pi/ajazz_replay_essential.bin
+
+# Don't restart automatically; udev handles plug/unplug events
+Restart=no
