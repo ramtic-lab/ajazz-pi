@@ -19,11 +19,11 @@ sudo apt update && sudo apt upgrade -y
 
 ```bash
 cd ~
-git clone https://github.com/YOUR_USERNAME/ajazz-pi.git
+git clone https://github.com/ramtic-lab/ajazz-pi.git
 cd ajazz-pi
 ```
 
-(After forking/cloning, replace `YOUR_USERNAME` with your GitHub username.)
+
 
 ## 3. Install dependencies
 
